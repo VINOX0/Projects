@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "Brute Force",
+    "severity": "High",
+    "source_ip": "10.0.0.50",
+    "count": 10,
+    "description": "10 failed logins from 10.0.0.50 within 5 minutes",
+    "first_seen": "2026-11-23T10:00:00"
+  },
+  {
+    "rule": "Suspicious Process",
+    "severity": "High",
+    "process": "cmd.exe",
+    "parent_process": "WINWORD.EXE",
+    "computer": "WKSTN-02",
+    "command_line": "cmd.exe /c whoami",
+    "description": "winword.exe spawned cmd.exe on WKSTN-02"
+  },
+  {
+    "rule": "Rare Outbound Port",
+    "severity": "Medium",
+    "source_ip": "10.0.0.10",
+    "dest_ip": "185.220.101.45",
+    "dest_port": 4444,
+    "description": "Connection to rare port 4444 from 10.0.0.10"
+  }
+]

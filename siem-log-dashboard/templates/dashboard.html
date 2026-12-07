@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SIEM Dashboard</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; background: #f5f7fa; }
+h1 { color: #1a1a2e; }
+.card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; }
+th { background: #1a1a2e; color: white; }
+.sev-high { color: #c0392b; font-weight: bold; }
+.sev-medium { color: #e67e22; font-weight: bold; }
+.sev-low { color: #f39c12; }
+.muted { color: #7f8c8d; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>SIEM Log Analysis Dashboard</h1>
+
+<div class="card">
+<h2>Alerts</h2>
+<p class="muted">Load alerts by running the ingestor and detection engine first.</p>
+<table id="alerts-table">
+<thead><tr><th>Severity</th><th>Rule</th><th>Description</th><th>First Seen</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>Recent Logs</h2>
+<p class="muted">Normalized log entries from ingested source.</p>
+<table id="logs-table">
+<thead><tr><th>Timestamp</th><th>Source</th><th>Event ID</th><th>User</th><th>Computer</th><th>Process</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script>
+async function loadData() {
+    const [alertsResp, logsResp] = await Promise.all([
+        fetch('/api/alerts'),
+        fetch('/api/logs')
+    ]);
+    const alerts = await alertsResp.json();
+    const logs = await logsResp.json();
+
+    const alertTbody = document.querySelector('#alerts-table tbody');
+    const logTbody = document.querySelector('#logs-table tbody');
+
+    alerts.forEach(a => {
+        const tr = document.createElement('tr');
+        const sevClass = 'sev-' + (a.severity || 'low').toLowerCase();
+        tr.innerHTML = `<td class="${sevClass}">${a.severity}</td>
+                        <td>${a.rule}</td>
+                        <td>${a.description}</td>
+                        <td>${a.first_seen || '-'}</td>`;
+        alertTbody.appendChild(tr);
+    });
+
+    logs.slice(0, 50).forEach(l => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${l.timestamp || '-'}</td>
+                        <td>${l.source || '-'}</td>
+                        <td>${l.event_id || '-'}</td>
+                        <td>${l.user || '-'}</td>
+                        <td>${l.computer || '-'}</td>
+                        <td>${l.process || '-'}</td>`;
+        logTbody.appendChild(tr);
+    });
+}
+
+loadData();
+</script>
+</body>
+</html>

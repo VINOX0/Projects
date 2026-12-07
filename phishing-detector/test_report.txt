@@ -1,0 +1,30 @@
+============================================================
+PHISHING EMAIL ANALYSIS REPORT
+============================================================
+File: samples/sample_phishing.eml
+Analysis Date: 2026-11-23T16:13:01.589374+00:00
+Risk Score: 85
+Risk Level: HIGH
+
+--- Headers ---
+From: support@secure-paypal.xyz
+To: victim@example.com
+Subject: URGENT: Verify your account now
+Date: Mon, 01 Jan 2024 10:00:00 +0000
+Return-Path: support@secure-paypal.xyz
+Reply-To: security-alert@secure-paypal.xyz
+
+--- URLs (1) ---
+  - http://bit.ly/3XyZ9Ab
+
+--- Attachments (1) ---
+  - invoice.exe (53 bytes)  [DANGEROUS]
+
+--- Scoring Reasons (5) ---
+  +URL shortener: http://bit.ly/3XyZ9Ab
+  +Display URL mismatch: here -> http://bit.ly/3XyZ9Ab
+  +Urgent keyword: unusual activity
+  +Dangerous attachment: invoice.exe
+  +Email authentication failure (SPF/DKIM/DMARC)
+
+============================================================

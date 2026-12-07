@@ -1,0 +1,37 @@
+{
+  "headers": {
+    "From": "support@secure-paypal.xyz",
+    "To": "victim@example.com",
+    "Subject": "URGENT: Verify your account now",
+    "Date": "Mon, 01 Jan 2024 10:00:00 +0000",
+    "Received": "from mail.secure-paypal.xyz (spf=fail dkim=fail dmarc=fail)",
+    "Return-Path": "support@secure-paypal.xyz",
+    "Reply-To": "security-alert@secure-paypal.xyz"
+  },
+  "body_text": "",
+  "body_html": "<html>\n<body>\n<p>Hello,</p>\n<p>Your account has been <strong>suspended</strong> due to unusual activity.</p>\n<p>Click <a href=\"http://bit.ly/3XyZ9Ab\">here</a> to verify your account immediately.</p>\n<p>Act now or your account will be closed permanently.</p>\n</body>\n</html>\n\n",
+  "filename": "samples/sample_phishing.eml",
+  "urls": [
+    "http://bit.ly/3XyZ9Ab"
+  ],
+  "attachments": [
+    {
+      "filename": "invoice.exe",
+      "size": 53,
+      "content_type": "application/octet-stream",
+      "dangerous": true
+    }
+  ],
+  "virustotal": {},
+  "urlscan": {},
+  "score_reasons": [
+    "URL shortener: http://bit.ly/3XyZ9Ab",
+    "Display URL mismatch: here -> http://bit.ly/3XyZ9Ab",
+    "Urgent keyword: unusual activity",
+    "Dangerous attachment: invoice.exe",
+    "Email authentication failure (SPF/DKIM/DMARC)"
+  ],
+  "score": 85,
+  "risk_level": "HIGH",
+  "analysis_date": "2026-11-23T16:13:01.589374+00:00"
+}

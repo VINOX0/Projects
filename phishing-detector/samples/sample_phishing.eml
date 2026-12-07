@@ -1,0 +1,29 @@
+From: support@secure-paypal.xyz
+To: victim@example.com
+Subject: URGENT: Verify your account now
+Date: Mon, 01 Jan 2024 10:00:00 +0000
+Return-Path: support@secure-paypal.xyz
+Reply-To: security-alert@secure-paypal.xyz
+Received: from mail.secure-paypal.xyz (spf=fail dkim=fail dmarc=fail)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="boundary123"
+
+--boundary123
+Content-Type: text/html; charset=utf-8
+
+<html>
+<body>
+<p>Hello,</p>
+<p>Your account has been <strong>suspended</strong> due to unusual activity.</p>
+<p>Click <a href="http://bit.ly/3XyZ9Ab">here</a> to verify your account immediately.</p>
+<p>Act now or your account will be closed permanently.</p>
+</body>
+</html>
+
+--boundary123
+Content-Type: application/octet-stream; name="invoice.exe"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.exe"
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--boundary123--
