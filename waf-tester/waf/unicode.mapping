@@ -1,0 +1,2 @@
+# Minimal Unicode mapping file for ModSecurity
+# (Required by modsecurity.conf but not heavily used in this lab)

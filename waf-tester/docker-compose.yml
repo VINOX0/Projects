@@ -1,0 +1,22 @@
+services:
+  vuln-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: waf-vuln-app
+    expose:
+      - "5000"
+
+  waf:
+    build:
+      context: .
+      dockerfile: Dockerfile.waf
+    container_name: waf-nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - vuln-app
+    volumes:
+      - ./waf/modsecurity.conf:/etc/modsecurity.d/modsecurity.conf:ro
+      - ./waf/rules:/etc/modsecurity.d/rules:ro
+      - ./waf/unicode.mapping:/etc/modsecurity.d/unicode.mapping:ro

@@ -1,0 +1,56 @@
+{
+  "analysis_date": "2026-11-23T16:21:13.655637+00:00",
+  "summary": {
+    "total": 5,
+    "cracked": 3,
+    "uncracked": 2,
+    "strength": {
+      "strong": 0,
+      "medium": 0,
+      "weak": 3,
+      "unknown": 2
+    }
+  },
+  "results": [
+    {
+      "user": "jdoe",
+      "hash": "5f4dcc3b5aa765d61d8327deb882cf99",
+      "hash_type": "md5",
+      "cracked": true,
+      "plaintext": "password",
+      "strength": "weak"
+    },
+    {
+      "user": "admin",
+      "hash": "21232f297a57a5a743894a0e4a801fc3",
+      "hash_type": "md5",
+      "cracked": true,
+      "plaintext": "admin",
+      "strength": "weak"
+    },
+    {
+      "user": "root",
+      "hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "hash_type": "sha256",
+      "cracked": true,
+      "plaintext": "password",
+      "strength": "weak"
+    },
+    {
+      "user": "weakuser",
+      "hash": "827ccb0eea8a706c4c34a16891f84e7b",
+      "hash_type": "md5",
+      "cracked": null,
+      "plaintext": null,
+      "strength": "unknown"
+    },
+    {
+      "user": "stronguser",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_type": "sha256",
+      "cracked": null,
+      "plaintext": null,
+      "strength": "unknown"
+    }
+  ]
+}

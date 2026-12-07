@@ -1,0 +1,23 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    nginx \
+    libnginx-mod-http-modsecurity \
+    modsecurity-crs \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY waf/modsecurity.conf /etc/modsecurity.d/modsecurity.conf
+COPY waf/rules /etc/modsecurity.d/rules
+COPY waf/unicode.mapping /etc/modsecurity.d/unicode.mapping
+
+COPY default.conf /etc/nginx/sites-available/default
+
+RUN ln -sf /etc/modsecurity.d/modsecurity.conf /etc/modsecurity.conf \
+    && ln -sf /etc/modsecurity.d/unicode.mapping /etc/unicode.mapping
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
