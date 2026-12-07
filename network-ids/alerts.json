@@ -1,0 +1,48 @@
+{
+  "analysis_date": "2026-11-23T16:19:48.684793+00:00",
+  "total_packets": 42,
+  "total_alerts": 5,
+  "alerts": [
+    {
+      "rule": "Port Scan",
+      "severity": "High",
+      "src_ip": "10.0.0.50",
+      "dst_ip": "",
+      "description": "20 unique ports scanned from 10.0.0.50 in 60s",
+      "first_seen": "2026-11-23T11:00:00+00:00"
+    },
+    {
+      "rule": "Brute Force",
+      "severity": "High",
+      "src_ip": "10.0.0.99",
+      "dst_port": 21,
+      "description": "15 connection attempts to auth ports from 10.0.0.99 in 5 min",
+      "first_seen": "2026-11-23T11:01:40+00:00"
+    },
+    {
+      "rule": "Beaconing",
+      "severity": "Medium",
+      "src_ip": "10.0.0.99",
+      "dst_ip": "10.0.0.10",
+      "dst_port": 22,
+      "description": "Regular 3s beaconing from 10.0.0.99 to 10.0.0.10:22",
+      "first_seen": "2026-11-23T11:01:40+00:00"
+    },
+    {
+      "rule": "Beaconing",
+      "severity": "Medium",
+      "src_ip": "10.0.0.77",
+      "dst_ip": "185.220.101.45",
+      "dst_port": 4444,
+      "description": "Regular 30s beaconing from 10.0.0.77 to 185.220.101.45:4444",
+      "first_seen": "2026-11-23T11:03:20+00:00"
+    },
+    {
+      "rule": "Suspicious DNS",
+      "severity": "Medium",
+      "src_ip": "10.0.0.88",
+      "description": "Suspicious DNS query: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6.malicious.xyz (suspicious TLD .xyz)",
+      "first_seen": "2026-11-23T11:06:40+00:00"
+    }
+  ]
+}
