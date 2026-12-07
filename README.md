@@ -1,5 +1,4 @@
-# Projects
-# Cybersecurity Projects & Portfolio 🔐
+# Cybersecurity Projects 🔐
 
 Welcome to my Cybersecurity Projects Repository!
 
